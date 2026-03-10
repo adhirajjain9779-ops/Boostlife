@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LifeXP 🚀</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#8ec5fc,#e0c3fc);
+}
+
+header{
+text-align:center;
+padding:25px;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+.stats{
+text-align:center;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>LifeXP 🎮</h1>
+<p>Level Up Your Life</p>
+
+<div class="stats">
+⭐ XP: <span id="xp">0</span> |
+🔥 Streak: <span id="streak">0</span>
+</div>
+
+</header>
+
+
+<div class="container">
+
+<div class="card">
+<h2>📚 Reading Corner</h2>
+
+<p><b>Book: Wonder by R.J. Palacio</b></p>
+
+<p>
+August Pullman is a boy who was born with a facial difference. 
+He has been homeschooled his whole life, but now he goes to school for the first time. 
+At first, some kids judge him because he looks different. 
+But as they get to know him, they see he is funny, brave, and kind. 
+The story teaches us that kindness and empathy are very important.
+</p>
+
+<button onclick="gainXP(10)">I read this! +10 XP</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>💪 Exercise Ideas</h2>
+
+<ul>
+<li>10 jumping jacks</li>
+<li>5 pushups</li>
+<li>30 second plank</li>
+<li>10 squats</li>
+<li>1 minute stretching</li>
+</ul>
+
+<button onclick="gainXP(15)">I exercised! +15 XP</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>❤️ Kindness Ideas</h2>
+
+<ul>
+<li>Help a classmate with homework</li>
+<li>Say thank you to someone</li>
+<li>Compliment someone</li>
+<li>Help clean your home</li>
+<li>Include someone new in a game</li>
+</ul>
+
+<button onclick="gainXP(20)">I did a kind act! +20 XP</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>🎯 Daily Mission</h2>
+
+<p id="mission">Click to get today's mission</p>
+
+<button onclick="newMission()">Get Mission</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>🧠 Quiz</h2>
+
+<p>1. What is 8 x 7?</p>
+<button onclick="quiz(56)">56</button>
+<button onclick="quiz(48)">48</button>
+<button onclick="quiz(54)">54</button>
+
+<p>2. What planet do we live on?</p>
+<button onclick="quiz('earth')">Earth</button>
+<button onclick="quiz('mars')">Mars</button>
+
+<p>3. Which animal is the fastest?</p>
+<button onclick="quiz('cheetah')">Cheetah</button>
+<button onclick="quiz('lion')">Lion</button>
+
+<p>4. What gas do plants need?</p>
+<button onclick="quiz('co2')">Carbon Dioxide</button>
+<button onclick="quiz('oxygen')">Oxygen</button>
+
+<p>5. 12 ÷ 3 = ?</p>
+<button onclick="quiz(4)">4</button>
+<button onclick="quiz(5)">5</button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+let xp = 0
+let streak = 0
+
+function gainXP(amount){
+xp += amount
+streak += 1
+
+document.getElementById("xp").innerText = xp
+document.getElementById("streak").innerText = streak
+
+alert("Nice! You gained "+amount+" XP 🎉")
+}
+
+function quiz(answer){
+
+let correct=[56,"earth","cheetah","co2",4]
+
+if(correct.includes(answer)){
+gainXP(10)
+alert("Correct! +10 XP")
+}else{
+alert("Not correct, try again!")
+}
+
+}
+
+function newMission(){
+
+let missions=[
+"Read for 10 minutes",
+"Do 15 jumping jacks",
+"Help someone today",
+"Drink 5 glasses of water",
+"Write 3 things you are grateful for",
+"Go outside for 10 minutes",
+"Compliment someone"
+]
+
+let random=missions[Math.floor(Math.random()*missions.length)]
+
+document.getElementById("mission").innerText=random
+
+}
+
+</script>
+
+</body>
+
+</html>
